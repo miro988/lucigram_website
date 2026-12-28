@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d14">
+<title>Lucigram: chat with light</title>
+<meta name="description" content="Lucigram lets two people chat using their phones' flashlights.">
+<link rel="canonical" href="https://lucigram.com/">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucigram.com/">
+<meta property="og:title" content="Lucigram">
+<meta property="og:description" content="Two phones chat using their flashlights.">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-content: center; justify-items: center;
+  padding: 24px;
+  background: #0b0d14; color: #fff; text-align: center;
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+svg { display: block; width: min(86vw, 460px); height: auto; overflow: visible; }
+h1 { margin-top: 36px; font-size: clamp(38px, 9vw, 60px); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; }
+p { margin-top: 10px; font-size: clamp(18px, 4vw, 21px); color: #b4b9c8; }
+
+/* One 8 s loop: the left phone sends for 4 s, then the right phone answers.
+   Every light glides or fades slowly. Nothing on the page may flash. */
+.light, .glow, .sent, .got { animation: 8s infinite both; }
+.light { fill: #ffd60a; opacity: 0; animation-name: fly; animation-timing-function: linear; }
+.glow { opacity: 0; animation-name: glow; animation-timing-function: ease-in-out; }
+.sent, .got { opacity: 0; animation-timing-function: ease-out; }
+.sent { fill: #0a84ff; animation-name: sent; }
+.got { fill: #50556a; animation-name: got; }
+.l2 { animation-delay: .35s; }
+.l3 { animation-delay: .8s; }
+.reply .light, .reply .glow, .reply .sent, .reply .got { animation-delay: 4s; }
+.reply .l2 { animation-delay: 4.35s; }
+.reply .l3 { animation-delay: 4.8s; }
+@keyframes fly {
+  0%, 8% { transform: translateX(0); opacity: 0; }
+  11% { opacity: 1; }
+  24% { opacity: 1; }
+  27%, 100% { transform: translateX(140px); opacity: 0; }
+}
+@keyframes glow { 0%, 5% { opacity: 0; } 12%, 20% { opacity: 1; } 32%, 100% { opacity: 0; } }
+@keyframes sent {
+  0% { opacity: 0; transform: translateY(8px); }
+  5%, 44% { opacity: 1; transform: none; }
+  50%, 100% { opacity: 0; transform: none; }
+}
+@keyframes got {
+  0%, 35% { opacity: 0; transform: translateY(8px); }
+  40%, 46% { opacity: 1; transform: none; }
+  50%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .light, .glow, .sent, .got { animation: none; }
+  .talk .light, .talk .sent, .talk .got { opacity: 1; }
+  .talk .l1 { transform: translateX(105px); }
+  .talk .l2 { transform: translateX(78px); }
+  .talk .l3 { transform: translateX(38px); }
+}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 320 150" role="img" aria-label="Two phones sending each other a message as dots and dashes of light">
+  <defs>
+    <radialGradient id="g"><stop offset="0" stop-color="#ffd60a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient>
+    <g id="phone"><rect x="13" y="13" width="64" height="124" rx="14" fill="#141825" stroke="#fff" stroke-width="5"/><rect x="36" y="22" width="18" height="4" rx="2" fill="#fff"/></g>
+  </defs>
+  <circle class="glow" cx="80" cy="75" r="52" fill="url(#g)"/>
+  <g class="reply"><circle class="glow" cx="240" cy="75" r="52" fill="url(#g)"/></g>
+  <use href="#phone"/><use href="#phone" x="230"/>
+  <!-- Each turn sends dot, dot, dash: the app's own "I see you" signal. -->
+  <g class="talk">
+    <circle class="light l1" cx="87" cy="75" r="5"/>
+    <circle class="light l2" cx="87" cy="75" r="5"/>
+    <rect class="light l3" x="83" y="70" width="26" height="10" rx="5"/>
+    <rect class="sent" x="33" y="50" width="36" height="18" rx="9"/>
+    <rect class="got" x="251" y="50" width="36" height="18" rx="9"/>
+  </g>
+  <g class="reply" transform="matrix(-1 0 0 1 320 0)">
+    <circle class="light l1" cx="87" cy="75" r="5"/>
+    <circle class="light l2" cx="87" cy="75" r="5"/>
+    <rect class="light l3" x="83" y="70" width="26" height="10" rx="5"/>
+    <rect class="sent" x="21" y="82" width="36" height="18" rx="9"/>
+    <rect class="got" x="263" y="82" width="36" height="18" rx="9"/>
+  </g>
+</svg>
+<h1>Lucigram</h1>
+<p>Chat with light.</p>
+</main>
+</body>
+</html>
